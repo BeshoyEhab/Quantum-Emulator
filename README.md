@@ -109,20 +109,6 @@ STATE R                     print the register
 
 Comments start with `//` or `#`. The full reference is in [docs/language.md](docs/language.md).
 
-## How it matches the project description
-
-| The project asks for | Where it is |
-|---|---|
-| An assembler that parses and validates, and reports bad instructions, operands and qubit indices | `quantum_emulator/assembler.py` |
-| Register initialization, gates on one or many qubits, controlled operations, selecting qubits, measurement | `INITIALIZE`, `APPLY`, `CONTROLLED` and `CNOT`, `SELECT`, `MEASURE` |
-| State vectors, any number of qubits, gates as matrices | `registers.py`, `gates.py` |
-| Measurement probabilities from the amplitudes, and measurement sampled from them | `registers.py` (`probabilities`, `_measure_indices`) |
-| The emulator runs the assembler's programs | `emulator.py` |
-| Show the final state and the results | `display.py`, `cli.py` |
-| Proof that it works | `tests/` (102 test cases) and `docs/example-output.md` |
-| Documentation of the syntax | `docs/language.md` |
-| Example programs with their results | `examples/` and `docs/example-output.md` |
-
 ## Layout
 
 ```
@@ -141,11 +127,9 @@ docs/               language.md, code-walkthrough.md, design-notes.md, example-o
 scripts/            make_results.py rebuilds docs/example-output.md
 ```
 
-The files are listed in the order they depend on each other. The code has no comments, only docstrings.
-
 ## Docs
 
 - [docs/language.md](docs/language.md): every instruction, the built-in gates, the shell commands.
-- [docs/code-walkthrough.md](docs/code-walkthrough.md): the code, file by file, with worked examples. Start here to understand how it works.
+- [docs/code-walkthrough.md](docs/code-walkthrough.md): the code, file by file, with worked examples.
 - [docs/design-notes.md](docs/design-notes.md): choices, limits and ideas for later.
 - [docs/example-output.md](docs/example-output.md): every example with its real output.
